@@ -24,3 +24,47 @@ function fuck_bson_ext {
 function fuck_pg {
   gem install pg -v "$1" -- --with-pg-config=$(brew --prefix postgresql@17)/bin/pg_config
 }
+
+function gitlog_all {
+  local base="."
+  local month=""
+  local day=""
+
+  for arg in "$@"; do
+    if [[ "$arg" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+      day="$arg"
+    elif [[ "$arg" =~ ^[0-9]{4}-[0-9]{2}$ ]]; then
+      month="$arg"
+    else
+      base="$arg"
+    fi
+  done
+
+  local since_opt=()
+  local until_opt=()
+
+  if [[ -n "$day" ]]; then
+    since_opt=(--since="${day}")
+    until_opt=(--until="$(date -j -v+1d -f "%Y-%m-%d" "${day}" +%Y-%m-%d)")
+  elif [[ -n "$month" ]]; then
+    since_opt=(--since="${month}-01")
+    until_opt=(--until="$(date -j -v+1m -f "%Y-%m-%d" "${month}-01" +%Y-%m-%d)")
+  fi
+
+  find "$base" -type d -name .git -prune | while read -r g; do
+    local d=$(dirname "$g")
+    local repo=$(basename "$d")
+    git -C "$d" log --all --color=always \
+      "${since_opt[@]}" "${until_opt[@]}" \
+      --pretty=format:"%Cgreen%ad%Creset%x09%C(bold blue)${repo}%Creset%x09%C(bold blue)%an%Creset%x09%Cred%h%Creset %s" \
+      --date=short
+    echo
+  done | grep -v '^$' | sort | column -t -s$'\t'
+}
+
+function abs_path {
+  local p
+  p=$(realpath "$1") || return 1
+  print -r -- "$p" | pbcopy
+  print -r -- "$p"
+}
