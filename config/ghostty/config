@@ -1,10 +1,8 @@
 shell-integration = zsh
 
-# macos-titlebar-style = hidden
 macos-titlebar-style = hidden
 
-# theme = "tokyonight"
-theme = "catppuccin-macchiato"
+theme = "TokyoNight"
 
 font-family = "FiraCode Nerd Font Mono"
 font-size = 14
@@ -20,4 +18,5 @@ keybind = cmd+w=unbind
 keybind = alt+left=unbind
 keybind = alt+right=unbind
 
-config-file = "./nightfly-theme"
+# config-file = "./nightfly-theme"
+keybind = shift+enter=text:\x1b\r
