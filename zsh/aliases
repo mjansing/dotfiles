@@ -20,6 +20,7 @@ alias cleanup="find . -type f -name '*.DS_Store' -ls -delete"
 
 # git aliases
 alias g="git status --short"
+alias gb="git br"
 alias gl="git log --pretty=format:'%C(yellow)%h%Creset -%C(red)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --graph --decorate"
 alias gpa="ls -d */ | xargs -I {} git -C {} pull"
 
