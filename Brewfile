@@ -1,225 +1,139 @@
-tap "heroku/brew"
-tap "homebrew/bundle"
-tap "homebrew/services"
-tap "mongodb/brew"
-tap "remotemobprogramming/brew"
-tap "shivammathur/php"
-brew "xz"
-brew "zstd"
-brew "arp-scan"
-brew "automake"
-brew "openssl@3"
-brew "readline"
-brew "sqlite"
-brew "awscli"
-brew "libyaml"
-brew "azure-cli"
+tap "docker/tap", trusted: true
+tap "kitlangton/tap"
+tap "mongodb/brew", trusted: true
+# Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
-brew "bison"
-brew "bitwarden-cli"
-brew "glib"
-brew "chruby"
+# Container runtimes on MacOS (and Linux) with minimal setup
 brew "colima"
+# Get a file from an HTTP, HTTPS or FTP server
 brew "curl"
+# Diff that understands syntax
 brew "difftastic"
+# Load/unload environment variables based on $PWD
 brew "direnv"
+# Pack, ship and run any application as a lightweight container
 brew "docker"
+# Docker CLI plugin for extended build capabilities with BuildKit
 brew "docker-buildx"
+# Isolated development environments using Docker
 brew "docker-compose"
+# Platform keystore credential helper for Docker
 brew "docker-credential-helper"
-brew "dotnet"
-brew "dotnet@6"
-brew "duf"
-brew "dust"
+# Modern, maintained replacement for ls
 brew "eza"
+# Simple, fast and user-friendly alternative to find
 brew "fd"
-brew "harfbuzz"
-brew "libbluray"
-brew "pango"
+# Fast and simple Node.js version manager
 brew "fnm"
-brew "fuseki"
+# Command-line fuzzy finder written in Go
 brew "fzf"
-brew "gdbm"
-brew "ghostscript"
-brew "git-delta"
+# Small git utilities
 brew "git-extras"
-brew "git-filter-repo"
-brew "git-lfs"
-brew "gitleaks"
-brew "go"
-brew "pkgconf"
-brew "gobject-introspection"
-brew "graphviz"
-brew "htop"
-brew "ical-buddy"
-brew "shared-mime-info"
-brew "imagemagick"
-brew "imagemagick@6"
-brew "jena"
-brew "jq"
-brew "lazygit"
-brew "libffi"
+# GNU Privacy Guard (OpenPGP)
+brew "gnupg"
+# CLI for Heroku
+brew "heroku"
+# Implementation of the file(1) command
 brew "libmagic"
-brew "libpq"
-brew "llm"
+# YAML Parser
+brew "libyaml"
+# Swiss Army Knife for macOS
 brew "m-cli"
+# Mac App Store command-line interface
 brew "mas"
-brew "maven"
-brew "openssl@1.1"
-brew "md5sha1sum", link: true
-brew "midnight-commander"
-brew "zlib"
-brew "mysql"
+# Polyglot runtime manager (asdf rust clone)
+brew "mise"
+# Open source relational database management system
+brew "mysql@9.7", restart_service: :changed, link: true
+# Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
-brew "nmap"
-brew "ocrmypdf"
-brew "pandoc"
-brew "pgcli"
+# Pinentry for GPG on Mac
 brew "pinentry-mac"
-brew "pipx"
-brew "postgresql@17", restart_service: :changed
-brew "python@3.10"
-brew "qt"
+# Object-relational database system
+brew "postgresql@19", restart_service: :changed, link: true
+# RDF parser toolkit
 brew "raptor"
-brew "reattach-to-user-namespace"
+# Search tool like grep and The Silver Searcher
 brew "ripgrep"
-brew "ruby-install"
-brew "rust"
-brew "rustup"
+# Ruby version manager
 brew "rv"
+# Command-line interface for https://speedtest.net bandwidth tests
 brew "speedtest-cli"
-brew "sshpass"
+# Cross-shell prompt for astronauts
 brew "starship"
-brew "tectonic"
-brew "terraform"
-brew "tesseract-lang"
-brew "tig"
-brew "tomcat@9"
-brew "tree"
-brew "trivy"
-brew "typst"
+# Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
-brew "vim"
-brew "vips"
-brew "wget"
-brew "wimlib"
-brew "yamllint", link: false
-brew "youtube-dl"
-brew "yq"
-brew "yt-dlp"
+# Pluggable terminal workspace, with terminal multiplexer as the base feature
 brew "zellij"
+# Fish-like fast/unobtrusive autosuggestions for zsh
 brew "zsh-autosuggestions"
+# Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
-brew "heroku/brew/heroku"
-brew "mongodb/brew/mongodb-community@6.0"
-brew "remotemobprogramming/brew/mob"
-cask "apparency"
-cask "appcleaner"
-cask "balenaetcher"
-cask "blue-sherpa"
-cask "chromedriver"
+# High-performance, schema-free, document-oriented database
+brew "mongodb/brew/mongodb-community@8.3", trusted: true
+# Open source desktop password manager with encrypted vault and autofilling
+cask "bitwarden"
+# Anthropic's official Claude AI desktop app
 cask "claude"
-cask "cyberduck"
-cask "disk-drill"
-cask "drawio"
-cask "figma"
+# Web browser
 cask "firefox"
+# Fira Code patched with Nerd Fonts developer icons
 cask "font-fira-code-nerd-font"
-cask "font-hack"
+# Git client
 cask "fork"
+# Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
-cask "gpg-suite"
-cask "inkscape"
-cask "intellij-idea"
-cask "itsycal"
-cask "jabref"
-cask "keyclu"
-cask "libreoffice"
-cask "licecap"
-cask "livebook"
-cask "logitech-camera-settings"
+# Tools to protect your files
+cask "gpg-suite-no-mail"
+# Speech to text application
+cask "handy"
+# Desktop app for terminals and coding agents
+cask "herdr-app"
+# Grammar, spelling and style suggestions in all the writing apps
+cask "languagetool-desktop"
+# Clipboard manager
 cask "maccy"
-cask "mediathekview"
-cask "microsoft-azure-storage-explorer"
-cask "microsoft-edge"
+# Meet, chat, call, and collaborate in just one place
 cask "microsoft-teams"
+# German banking and financial management software
 cask "moneymoney"
+# Interactive tool for analyzing MongoDB data
 cask "mongodb-compass"
-cask "netnewswire"
+# Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
-cask "pika"
+# Translation editor
 cask "poedit"
-cask "postman"
-cask "pycharm"
-cask "qlimagesize"
-cask "qlmarkdown"
-cask "qlstephen"
-cask "quicklook-json"
-cask "raspberry-pi-imager"
-cask "raycast"
+# Move and resize windows using keyboard shortcuts or snap areas
 cask "rectangle"
+# Ruby on Rails IDE
 cask "rubymine"
-cask "session-manager-plugin"
+# Build, run, and govern agents across the software development lifecycle
+cask "docker/tap/sbx", trusted: true
+# Record your screen, voice and drawings into compact bundles for coding agents
+cask "kitlangton/tap/scrawl", trusted: true
+# Screenshot measurement and annotation tool
 cask "shottr"
+# Instant messaging application focusing on security
 cask "signal"
+# Team communication and collaboration software
 cask "slack"
+# Notepad with a built-in calculator
 cask "soulver"
-cask "spotify"
-cask "studio-3t"
+# Sync and backup service to Synology NAS drives
 cask "synology-drive"
+# Native GUI tool for relational databases
 cask "tableplus"
-cask "teamviewer"
-cask "tripmode"
+# Google Chromium, sans integration with Google
 cask "ungoogled-chromium"
-cask "visual-studio-code"
-cask "vlc"
-cask "webstorm"
-cask "wkhtmltopdf"
+# Multiplayer code editor
+cask "zed"
+# Video communication and virtual meeting platform
 cask "zoom"
 mas "Amphetamine", id: 937984704
-mas "Apple Configurator", id: 1037126344
-mas "Bitwarden", id: 1352778147
-mas "Calendars", id: 608834326
-mas "Color Picker", id: 1545870783
-mas "Figr", id: 1630860606
 mas "GarageBand", id: 682658836
 mas "iMovie", id: 408981434
-mas "Keynote", id: 409183694
-mas "LanguageTool", id: 1534275760
-mas "MDB ACCDB Viewer", id: 417392270
-mas "Microsoft Remote Desktop", id: 1295203466
-mas "MQTT Explorer", id: 1455214828
-mas "Numbers", id: 409203825
-mas "Okta Verify", id: 490179405
-mas "Pages", id: 409201541
-mas "Reeder", id: 880001334
-mas "Request Ranger", id: 6447005293
-mas "The Unarchiver", id: 425424353
-mas "Tyme2", id: 1063996724
+mas "Keynote", id: 361285480
+mas "Numbers", id: 361304891
+mas "Pages", id: 361309726
 mas "Xcode", id: 497799835
-vscode "adpyke.vscode-sql-formatter"
-vscode "asciidoctor.asciidoctor-vscode"
-vscode "davidlday.languagetool-linter"
-vscode "dotjoshjohnson.xml"
-vscode "hashicorp.terraform"
-vscode "jakebecker.elixir-ls"
-vscode "mikeebowen.ooxml-validator-vscode"
-vscode "mitchdenny.ecdc"
-vscode "ms-azuretools.vscode-containers"
-vscode "ms-azuretools.vscode-docker"
-vscode "ms-dotnettools.csharp"
-vscode "ms-dotnettools.vscode-dotnet-runtime"
-vscode "ms-ossdata.vscode-pgsql"
-vscode "ms-python.debugpy"
-vscode "ms-python.isort"
-vscode "ms-python.python"
-vscode "ms-python.vscode-pylance"
-vscode "ms-python.vscode-python-envs"
-vscode "ms-vscode.wordcount"
-vscode "myriad-dreamin.tinymist"
-vscode "redhat.vscode-xml"
-vscode "redhat.vscode-yaml"
-vscode "shopify.ruby-lsp"
-vscode "stkb.rewrap"
-vscode "yuenm18.ooxml-viewer"
-vscode "yzhang.markdown-all-in-one"
+npm "npm-check-updates"
